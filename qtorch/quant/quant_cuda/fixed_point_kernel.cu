@@ -1,6 +1,11 @@
 #include "quant_kernel.h"
 #include "sim_helper.cu"
 
+#ifdef __HIP__
+#ifndef __forceinline__
+#define __forceinline__ inline __attribute__((always_inline))
+#endif
+#endif
 
 template <typename T>
 __device__ __forceinline__ T clamp_helper(T a, T min, T max) {
