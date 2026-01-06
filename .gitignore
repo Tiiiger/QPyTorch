@@ -10,6 +10,10 @@ qtorch/*ipynb*
 **/*/*.so
 example/runs
 example/data
+
+# HIP build artifacts
+qtorch/quant/quant_hip/*_hip.hip
+qtorch/quant/quant_hip/*_hip.h
 **/cifar10
 **/cifar100
 example/checkpoint
@@ -21,3 +25,4 @@ dist
 **/data
 docs/source/examples
 playground/
+test_results_20260106_154839.log

@@ -16,7 +16,24 @@ quant_cpu = load(
     ],
 )
 
-if torch.cuda.is_available():
+# Check if ROCm/HIP is available
+if torch.cuda.is_available() and hasattr(torch.version, 'hip') and torch.version.hip is not None:
+    print("Loading QPyTorch with ROCm/HIP support...")
+    quant_cuda = load(
+        name="quant_cuda",
+        sources=[
+            os.path.join(current_path, "quant_hip/quant_hip.cpp"),
+            os.path.join(current_path, "quant_hip/bit_helper.hip"),
+            os.path.join(current_path, "quant_hip/sim_helper.hip"),
+            os.path.join(current_path, "quant_hip/block_kernel.hip"),
+            os.path.join(current_path, "quant_hip/float_kernel.hip"),
+            os.path.join(current_path, "quant_hip/fixed_point_kernel.hip"),
+            os.path.join(current_path, "quant_hip/quant.hip"),
+        ],
+        extra_include_paths=[os.path.join(current_path, "quant_hip")],
+    )
+elif torch.cuda.is_available():
+    print("Loading QPyTorch with CUDA support...")
     quant_cuda = load(
         name="quant_cuda",
         sources=[

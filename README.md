@@ -1,7 +1,10 @@
-# QPyTorch
+
+
+# QPyTorch (ROCm Fork)
 [![Downloads](https://pepy.tech/badge/qtorch)](https://pepy.tech/project/qtorch) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 #### News:
+- **ROCm Support Added**: This fork adds full AMD GPU support via ROCm/HIP, enabling low-precision arithmetic simulation on AMD hardware.
 - Updated to version 0.3.0:
   - supporting subnorms now (#43). Thanks @danielholanda for his contribution!
 - Updated to version 0.2.0:
@@ -28,7 +31,10 @@ Notably, QPyTorch supports quantizing different numbers in the training process
 with customized low-precision formats. This eases the process of investigating
 different precision settings and developing new deep learning architectures. More
 concretely, QPyTorch implements fused kernels for quantization and integrates
-smoothly with existing PyTorch kernels (e.g. matrix multiplication, convolution). 
+smoothly with existing PyTorch kernels (e.g. matrix multiplication, convolution).
+
+**This fork extends QPyTorch with AMD GPU support through ROCm/HIP**, enabling the same low-precision
+arithmetic simulations on AMD hardware that were previously only available on NVIDIA GPUs. 
 
 Recent researches can be reimplemented easily through QPyTorch. We offer an
 example replication of [WAGE](https://arxiv.org/abs/1802.04680) in a downstream
@@ -63,7 +69,8 @@ requirements:
 - Python >= 3.6
 - PyTorch >= 1.5.0
 - GCC >= 4.9 on linux
-- CUDA >= 10.1 on linux
+- **For NVIDIA GPUs**: CUDA >= 10.1 on linux
+- **For AMD GPUs**: ROCm 7.1.0 (tested version; other versions may work but are untested)
 
 Install other requirements by:
 ```bash
@@ -74,6 +81,15 @@ Install QPyTorch through pip:
 ```bash
 pip install qtorch
 ```
+
+Or install from source (for ROCm support):
+```bash
+git clone https://github.com/Hrzwahusa/qtorch-rocm.git
+cd qtorch-rocm
+pip install -e .
+```
+
+The build system will automatically detect whether to build with CUDA or ROCm/HIP based on your environment.
 
 For more details about compiler requirements, 
 please refer to [PyTorch extension tutorial](https://pytorch.org/tutorials/advanced/cpp_extension.html).
